@@ -1,0 +1,18 @@
+{
+  "healthy": {
+    "name": "Healthy",
+    "advice": "Plant looks healthy. Keep monitoring, maintain good irrigation and crop rotation."
+  },
+  "blight": {
+    "name": "Blight",
+    "advice": "Remove affected leaves, increase airflow, apply recommended fungicide (follow local agronomy guidance). Avoid overhead irrigation."
+  },
+  "leaf_rust": {
+    "name": "Leaf Rust",
+    "advice": "Collect and destroy infected residues, use resistant varieties next season, consider fungicide spray per label."
+  },
+  "late_blight": {
+    "name": "Late Blight",
+    "advice": "Urgent: remove infected plants, avoid movement of foliage, apply contact/systemic fungicide per extension advice."
+  }
+}

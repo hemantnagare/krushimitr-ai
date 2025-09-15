@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>KrushiMitr AI — Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 700px; margin: 40px auto; }
+    .result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <h1>KrushiMitr AI — Upload leaf image</h1>
+  <input type="file" id="imgInput" accept="image/*" />
+  <button id="uploadBtn">Analyze</button>
+
+  <div id="preview"></div>
+  <div id="result" class="result" style="display:none;"></div>
+
+  <script>
+    const uploadBtn = document.getElementById("uploadBtn");
+    const imgInput = document.getElementById("imgInput");
+    const preview = document.getElementById("preview");
+    const resultDiv = document.getElementById("result");
+
+    imgInput.addEventListener("change", (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      preview.innerHTML = `<img src="${url}" style="max-width:300px; max-height:300px;" />`;
+    });
+
+    uploadBtn.addEventListener("click", async () => {
+      if (!imgInput.files[0]) { alert("Choose an image first"); return; }
+      const fd = new FormData();
+      fd.append("image", imgInput.files[0]);
+
+      resultDiv.style.display = "block";
+      resultDiv.textContent = "Analyzing...";
+
+      try {
+        const res = await fetch("/predict", { method: "POST", body: fd });
+        const data = await res.json();
+        if (data.error) {
+          resultDiv.textContent = "Error: " + data.error;
+          return;
+        }
+        resultDiv.innerHTML = `
+          <strong>Prediction:</strong> ${data.label} <br/>
+          <strong>Confidence:</strong> ${(data.confidence * 100).toFixed(2)}%<br/>
+          <strong>Advice:</strong> ${data.advice}
+        `;
+      } catch (err) {
+        resultDiv.textContent = "Request error: " + err;
+      }
+    });
+  </script>
+</body>
+</html>
